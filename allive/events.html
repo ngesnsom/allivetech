@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | AlliveTech</title>
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --bg-card: #111827;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(10, 14, 23, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color); z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; padding: 1rem 2rem;
+        }
+
+        .hero {
+            padding: 10rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero1 {
+            padding: 2rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+        .hero-text p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            color: #000;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent-cyan); }
+        .nav-links { display: flex; list-style: none; gap: 1.8rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-cyan); }
+
+        .btn-nav {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            color: #000; padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: 600; text-decoration: none;
+        }
+
+        main { padding-top: 9rem; max-width: 1200px; margin: 0 auto; min-height: 80vh; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; padding: 0 2rem; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: 8px; }
+        .card h3 { margin-bottom: 0.75rem; color: #fff; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .card-tag {
+            display: inline-block; font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px; color: var(--accent-cyan); margin-bottom: 0.5rem;
+        }
+
+        footer { border-top: 1px solid var(--border-color); text-align: center; padding: 3rem 2rem; color: var(--text-muted); margin-top: 4rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="../index.html">
+                <img src="../img/allivetech_innocate_darkblue.jpg" alt="AlliveTech" height="70" width="191">
+            </a>            <ul class="nav-links">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>                
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="events.html"  class="active">Events</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="sponsorpage.html">Become a Parner</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="section-header">
+            <h2>Upcoming Events</h2>
+        </div>
+        <div class="grid-3">
+            
+             <div class="card"><a href="">
+                <span class="card-tag">October 2026</span>
+                <h3>Allive CyberHack Camp</h3>
+                <p></p>
+                </a>
+            </div>           
+            <div class="card"><a href="">
+                <span class="card-tag">January 2027</span>
+                <h3>DigitalMedia Summit</h3>
+                <p></p>
+                </a>
+            </div>
+
+            <div class="card"><a href="">
+                <span class="card-tag">April 2027</span>
+                <h3>Cyber Kids Camp</h3>
+                <p></p>
+                </a>
+            </div>
+            <div class="card"><a href="">
+                <span class="card-tag">2027</span>
+                <h3>International Cyber Intelligence Conference</h3>
+                <p></p>
+                </a>
+            </div>
+
+        </div>
+
+        <section class="hero1">
+            <div class="hero-text">
+                <div class="hero-btns">
+                    <a href="sponsorpage.html" class="btn-primary">Become a Sponsor/Partner</a>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div style="text-align: start;">
+                    <p>Email: allivetech@gmail.com</p>
+                    <p>Tel: +237 676659454</p>
+
+        </div>
+        <p>&copy; 2026 AlliveTech (Allive Technologies). All rights reserved.</p>
+    </footer>
+
+    <script>
+        console.log("Events Page Loaded");
+    </script>
+</body>
+</html>

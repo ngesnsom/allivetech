@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Masterclass for Teachers & Educators | AlliveTech</title>
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --bg-card: #111827;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+
+        /* Navigation */
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(10, 14, 23, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color); z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; padding: 1rem 2rem;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent-cyan); }
+        .nav-links { display: flex; list-style: none; gap: 1.8rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-cyan); }
+
+        .btn-nav {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            color: #000; padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: 600; text-decoration: none;
+        }
+
+        /* Hero Section */
+        main { padding-top: 8rem; max-width: 1200px; margin: 0 auto; min-height: 80vh; }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 2rem 2rem 5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 360px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section Title */
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-muted); }
+
+        /* Pricing Section - Von Restorff Layout */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: center;
+            padding: 0 2rem 6rem;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-title {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 1rem 0;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 1.5rem 0 2rem;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .btn-card {
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.8rem;
+            border-radius: 4px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- VON RESTORFF EFFECT: OPTION 2 ISOLATION --- */
+        .price-card.featured {
+            background: #162032;
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.25);
+            transform: scale(1.08);
+            z-index: 10;
+        }
+
+        .price-card.featured:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            color: #000;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+        }
+
+        .price-card.featured .btn-card {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            color: #000;
+            border: none;
+        }
+
+        .price-card.featured .btn-card:hover {
+            opacity: 0.9;
+        }
+
+        footer { border-top: 1px solid var(--border-color); text-align: center; padding: 3rem 2rem; color: var(--text-muted); margin-top: 2rem; }
+
+        @media (max-width: 960px) {
+            .hero { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .price-card.featured { transform: scale(1); }
+            .price-card.featured:hover { transform: translateY(-5px); }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">        
+            <a href="../index.html">
+                <img src="../img/allivetech_innocate_darkblue.jpg" alt="AlliveTech" height="70" width="191">
+            </a>
+    
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>                
+                <li><a href="products.html">Products</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="courses.html"  class="active">Courses</a></li>
+                <li><a href="sponsorpage.html">Become a Parner</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-text">
+                <div class="tagline">Empower Your Classroom</div>
+                <h1>AI for Teachers & Educators | Training</h1>
+                <p>Master the use of Ai to effortlessly do <strong>lesson planning, assignment grading, exam prep</strong>, and interactive teaching workflows using cutting-edge AI tools.</p>
+                <div class="tagline">60+ teachers/educators trained already</div>
+            </div>
+            <div class="card-img">
+                <img src="../img/image12.jpg" alt="Teacher using AI tools in class">
+            </div>
+        </section>
+
+        <!-- Pricing Section with Von Restorff Isolation -->
+        <section id="enroll">
+            <div class="section-header">
+                <h2>REGISTER</h2>
+                <p>Flexible options designed to fit every trainer's and educator's goals.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Option 1 -->
+                <div class="price-card">
+                    <div class="price-title">Master Prompts +</div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Master Prompt and prompt templates for daily teaching tasks.</p>
+                    <div class="price-amount"><span><del>$8.99</del></span> $4.99 <span>/ one-time</span></div>
+                    <ul class="feature-list">
+                        <li>Master prompt</li>
+                        <li>40+ task level Prompts for Teachers</li>
+                        <li>Lesson Plan Generator Templates</li>
+                        <li>Quiz & Exam Question Creators</li>
+                        <li>Instant PDF Digital Download</li>
+                    </ul>
+                    <a href="#" class="btn-card">Get Master Prompts</a>
+                </div>
+
+                <!-- Option 2 (VON RESTORFF ISOLATION EFFECT) -->
+                <div class="price-card featured">
+                    <div class="badge-popular">MOST POPULAR</div>
+                    <div class="price-title">Complete Video Course +</div>
+                    <p style="color: var(--accent-cyan); font-size: 0.85rem;">Full video training + complete prompt vault.</p>
+                    <div class="price-amount"> <span><del>$9.99</del></span> $7.99 <span>/ one-time</span></div>
+                    <ul class="feature-list">
+                        <li style="color: #fff; font-weight: 600;">Full HD Video Course Access</li>
+                        <li style="color: #fff; font-weight: 600;">Master prompt</li>
+                        <li style="color: #fff; font-weight: 600;">40+ task level Prompts for Teacher</li>
+                        <li>Step-by-step AI Tool Demonstrations</li>
+                        <li>Grading Automation Workflows</li>
+                        <li>Certificate of Completion</li>
+                    </ul>
+                    <a href="#" class="btn-card">Get Video Course & Prompts</a>
+                </div>
+
+                <!-- Option 3 -->
+                <div class="price-card">
+                    <div class="price-title">VIP Mentorship Bundle</div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">For educators seeking personalized 1-on-1 guidance.</p>
+                    <div class="price-amount"><span><del>$19.99</del></span> $14.99 <span>/ one-time</span></div>
+                    <ul class="feature-list">
+                        <li>Full HD Video Course Access</li>
+                        <li>40+ task level Prompts for Teacher</li>
+                        <li>Personal Trainer Follow-Up (2 weeks)</li>
+                        <li>1-on-1 Lesson Plan Review Session</li>
+                        <li>Direct Q&A Technical Support</li>
+                    </ul>
+                    <a href="#" class="btn-card">Get VIP Mentorship</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="text-align: start;">
+                    <p>Email: allivetech@gmail.com</p>
+                    <p>Tel: +237 676659454</p>
+
+        </div>
+        <p>&copy; 2026 AlliveTech (Allive Technologies). All rights reserved.</p>
+    </footer>
+
+    <script>
+        console.log("AI for Educators Sales Page Initialized.");
+    </script>
+</body>
+</html>
